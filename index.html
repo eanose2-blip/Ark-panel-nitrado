@@ -213,6 +213,7 @@
   #btnRestaurarEsp, #btnEsp { display:block; width:100% !important; min-height:52px; }
   #btnRestaurarEsp { margin:4px 0 8px !important; }
   #espContent #btnEsp { margin:0 !important; }
+  #espContent .esp-h { color:#e2b865; margin:18px 0 8px; border-bottom:1px solid #2c332f; padding-bottom:4px; }
 </style>
 <script>
   // Conexión con Supabase (datos públicos)
@@ -361,22 +362,30 @@
   <details class="group">
     <summary>Abrir / cerrar rates especiales</summary>
     <div class="inner">
-    <div class="field"><label for="esp_TamingSpeedMultiplier">Velocidad de tameo</label><input id="esp_TamingSpeedMultiplier" data-esp="TamingSpeedMultiplier" type="number" step="any" min="0" inputmode="decimal" placeholder="1.0"></div>
-    <div class="field"><label for="esp_DinoCharacterFoodDrainMultiplier">Consumo de comida de dinos</label><input id="esp_DinoCharacterFoodDrainMultiplier" data-esp="DinoCharacterFoodDrainMultiplier" type="number" step="any" min="0" inputmode="decimal" placeholder="1.0"></div>
-    <div class="field"><label for="esp_SupplyCrateLootQualityMultiplier">Calidad de suministros</label><input id="esp_SupplyCrateLootQualityMultiplier" data-esp="SupplyCrateLootQualityMultiplier" type="number" step="any" min="0" inputmode="decimal" placeholder="1.0"></div>
-    <div class="field"><label for="esp_FishingLootQualityMultiplier">Calidad de pesca</label><input id="esp_FishingLootQualityMultiplier" data-esp="FishingLootQualityMultiplier" type="number" step="any" min="0" inputmode="decimal" placeholder="1.0"></div>
+    <h3 class="esp-h">Consumo</h3>
+    <div class="field"><label for="esp_PlayerCharacterWaterDrainMultiplier">Consumo de agua del jugador</label><input id="esp_PlayerCharacterWaterDrainMultiplier" data-esp="PlayerCharacterWaterDrainMultiplier" type="number" step="any" min="0" inputmode="decimal" placeholder="1.0"></div>
+    <div class="field"><label for="esp_PlayerCharacterStaminaDrainMultiplier">Consumo de estamina del jugador (0 = infinita)</label><input id="esp_PlayerCharacterStaminaDrainMultiplier" data-esp="PlayerCharacterStaminaDrainMultiplier" type="number" step="any" min="0" inputmode="decimal" placeholder="1.0"></div>
     <div class="field"><label for="esp_PlayerCharacterFoodDrainMultiplier">Consumo de comida del jugador</label><input id="esp_PlayerCharacterFoodDrainMultiplier" data-esp="PlayerCharacterFoodDrainMultiplier" type="number" step="any" min="0" inputmode="decimal" placeholder="1.0"></div>
+    <div class="field"><label for="esp_DinoCharacterFoodDrainMultiplier">Consumo de comida de dinos</label><input id="esp_DinoCharacterFoodDrainMultiplier" data-esp="DinoCharacterFoodDrainMultiplier" type="number" step="any" min="0" inputmode="decimal" placeholder="1.0"></div>
+    <h3 class="esp-h">Crianza</h3>
+    <div class="field"><label for="esp_TamingSpeedMultiplier">Velocidad de tameo</label><input id="esp_TamingSpeedMultiplier" data-esp="TamingSpeedMultiplier" type="number" step="any" min="0" inputmode="decimal" placeholder="1.0"></div>
     <div class="field"><label for="esp_MatingSpeedMultiplier">Velocidad de apareamiento</label><input id="esp_MatingSpeedMultiplier" data-esp="MatingSpeedMultiplier" type="number" step="any" min="0" inputmode="decimal" placeholder="1.0"></div>
     <div class="field"><label for="esp_BabyCuddleIntervalMultiplier">Intervalo de mimos</label><input id="esp_BabyCuddleIntervalMultiplier" data-esp="BabyCuddleIntervalMultiplier" type="number" step="any" min="0" inputmode="decimal" placeholder="1.0"></div>
     <div class="field"><label for="esp_BabyFoodConsumptionSpeedMultiplier">Consumo de comida de crías</label><input id="esp_BabyFoodConsumptionSpeedMultiplier" data-esp="BabyFoodConsumptionSpeedMultiplier" type="number" step="any" min="0" inputmode="decimal" placeholder="1.0"></div>
     <div class="field"><label for="esp_BabyImprintingStatScaleMultiplier">Bonus de stats por imprint</label><input id="esp_BabyImprintingStatScaleMultiplier" data-esp="BabyImprintingStatScaleMultiplier" type="number" step="any" min="0" inputmode="decimal" placeholder="1.0"></div>
     <div class="field"><label for="esp_BabyImprintAmountMultiplier">Imprint por cada mimo</label><input id="esp_BabyImprintAmountMultiplier" data-esp="BabyImprintAmountMultiplier" type="number" step="any" min="0" inputmode="decimal" placeholder="1.0"></div>
-    <div class="field"><label for="esp_bLimitTurretsInRange">Limitar torretas por zona</label><select id="esp_bLimitTurretsInRange" data-esp="bLimitTurretsInRange"><option value="">Sin cambiar</option><option>True</option><option>False</option></select></div>
-    <div class="field"><label for="esp_LimitTurretsRange">Radio del límite de torretas</label><input id="esp_LimitTurretsRange" data-esp="LimitTurretsRange" type="number" step="any" min="0" inputmode="decimal" placeholder="1.0"></div>
-    <div class="field"><label for="esp_LimitTurretsNum">Máximo de torretas</label><input id="esp_LimitTurretsNum" data-esp="LimitTurretsNum" type="number" step="any" min="0" inputmode="decimal" placeholder="1.0"></div>
-    <div class="field"><label for="esp_DinoTurretDamageMultiplier">Daño de torretas a dinos</label><input id="esp_DinoTurretDamageMultiplier" data-esp="DinoTurretDamageMultiplier" type="number" step="any" min="0" inputmode="decimal" placeholder="1.0"></div>
+    <h3 class="esp-h">Farmeo</h3>
+    <div class="field"><label for="esp_HarvestHealthMultiplier">Vida de los recursos</label><input id="esp_HarvestHealthMultiplier" data-esp="HarvestHealthMultiplier" type="number" step="any" min="0" inputmode="decimal" placeholder="1.0"></div>
+    <div class="field"><label for="esp_ClampResourceHarvestDamage">Limitar daño al farmear</label><select id="esp_ClampResourceHarvestDamage" data-esp="ClampResourceHarvestDamage"><option value="">Sin cambiar</option><option>True</option><option>False</option></select></div>
+    <div class="field"><label for="esp_SupplyCrateLootQualityMultiplier">Calidad de suministros</label><input id="esp_SupplyCrateLootQualityMultiplier" data-esp="SupplyCrateLootQualityMultiplier" type="number" step="any" min="0" inputmode="decimal" placeholder="1.0"></div>
+    <div class="field"><label for="esp_FishingLootQualityMultiplier">Calidad de pesca</label><input id="esp_FishingLootQualityMultiplier" data-esp="FishingLootQualityMultiplier" type="number" step="any" min="0" inputmode="decimal" placeholder="1.0"></div>
+    <h3 class="esp-h">Máximos</h3>
+    <div class="field"><label for="esp_MaxTamedDinos">Máximo de dinos en el servidor</label><input id="esp_MaxTamedDinos" data-esp="MaxTamedDinos" type="number" step="any" min="0" inputmode="decimal" placeholder="1.0"></div>
+    <div class="field"><label for="esp_MaxPersonalTamedDinos">Máximo de dinos por tribu (0 = sin límite)</label><input id="esp_MaxPersonalTamedDinos" data-esp="MaxPersonalTamedDinos" type="number" step="any" min="0" inputmode="decimal" placeholder="1.0"></div>
     <div class="field"><label for="esp_MaxStructuresInRange">Máximo de estructuras en zona</label><input id="esp_MaxStructuresInRange" data-esp="MaxStructuresInRange" type="number" step="any" min="0" inputmode="decimal" placeholder="1.0"></div>
-    <div class="field"><label for="esp_OverrideStructurePlatformPrevention">Torretas en plataformas</label><select id="esp_OverrideStructurePlatformPrevention" data-esp="OverrideStructurePlatformPrevention"><option value="">Sin cambiar</option><option>True</option><option>False</option></select></div>
+    <h3 class="esp-h">Otros</h3>
+    <div class="field"><label for="esp_DinoTurretDamageMultiplier">Daño de torretas a dinos</label><input id="esp_DinoTurretDamageMultiplier" data-esp="DinoTurretDamageMultiplier" type="number" step="any" min="0" inputmode="decimal" placeholder="1.0"></div>
+    <div class="field"><label for="esp_AutoSavePeriodMinutes">Guardado automático (minutos)</label><input id="esp_AutoSavePeriodMinutes" data-esp="AutoSavePeriodMinutes" type="number" step="any" min="0" inputmode="decimal" placeholder="1.0"></div>
     <small id="espAviso" aria-live="polite"></small>
     <button type="button" id="btnRestaurarEsp" class="btn-secondary" onclick="restaurarEspeciales()">↩ Restaurar anterior</button>
     <button type="button" id="btnEsp" class="b-gold" onclick="aplicarEspeciales()">Aplicar rates especiales</button>
@@ -1379,7 +1388,7 @@
     const validas = [...document.querySelectorAll("[data-esp]")].map(i => i.dataset.esp);
     [...extra.keys()].forEach(k => { if (!validas.includes(k)) extra.delete(k); });
     document.querySelectorAll("[data-esp]").forEach(i => { if (i.value.trim() === "") return;
-      const entero = ["LimitTurretsNum", "MaxStructuresInRange"].includes(i.dataset.esp);
+      const entero = ["MaxStructuresInRange", "MaxPersonalTamedDinos"].includes(i.dataset.esp);
       extra.set(i.dataset.esp, i.tagName === "SELECT" ? i.value : entero ? String(Math.round(Number(i.value))) : formatNum(i.value)); });
     return [String(Number(farm)), ...[...extra].map(([k, v]) => `${k}=${v}`)].join("\r\n");
   }
